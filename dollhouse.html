@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<title>Castle Tour – 3D Dollhouse</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1c1c; color: #f3e9d2; font-family: Georgia, 'Times New Roman', serif; }
+  #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #bar { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+         padding: 8px 12px; background: linear-gradient(rgba(20,14,8,.85), rgba(20,14,8,0)); pointer-events: none; }
+  #bar > * { pointer-events: auto; }
+  h1 { font-size: 20px; margin: 0 8px 0 0; color: #f6d98a; font-weight: bold; }
+  a.nav { color: #f6d98a; text-decoration: none; border: 1px solid #a88a45; border-radius: 6px; padding: 4px 10px; background: rgba(60,40,20,.7); font-size: 14px; }
+  a.nav:hover { background: rgba(110,80,35,.8); }
+  label.ctl { font-size: 14px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+  button { font: inherit; font-size: 14px; color: #f6d98a; border: 1px solid #a88a45; border-radius: 6px; padding: 4px 10px; background: rgba(60,40,20,.7); cursor: pointer; }
+  #hint { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: #d9c9a3; background: rgba(20,14,8,.6); padding: 4px 8px; border-radius: 6px; }
+  #tip { position: fixed; display: none; pointer-events: none; background: rgba(40,26,12,.9); color: #fff4d6; border: 1px solid #e8c97a; padding: 3px 8px; border-radius: 6px; font-size: 14px; z-index: 5; }
+  #info { position: absolute; right: 12px; top: 56px; width: 230px; display: none; background: rgba(40,26,12,.92); border: 1px solid #e8c97a; border-radius: 10px; padding: 12px 14px; }
+  #info.show { display: block; }
+  #info h2 { margin: 0 18px 4px 0; font-size: 19px; color: #f6d98a; }
+  #info p { margin: 0 0 10px; font-size: 13px; color: #d9c9a3; }
+  #info a { color: #9fd3ff; font-size: 14px; }
+  #info-close { position: absolute; right: 6px; top: 4px; border: 0; background: none; font-size: 18px; padding: 2px 6px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  @media (max-width: 600px) { h1 { font-size: 17px; } #hint { font-size: 11px; } #info { width: 190px; } }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="bar">
+  <h1>Castle Tour – 3D Dollhouse</h1>
+  <a class="nav" href="index.html">&#9664; Back to the tour</a>
+  <label class="ctl"><input type="checkbox" id="toggle-labels" checked> Labels</label>
+  <label class="ctl"><input type="checkbox" id="toggle-walls" checked> Hide near walls</label>
+  <button id="reset">Reset view</button>
+</div>
+<div id="hint">Drag to rotate &middot; right-drag or two fingers to pan &middot; scroll or pinch to zoom &middot; click a room for details</div>
+<div id="tip"></div>
+<div id="info">
+  <button id="info-close" title="Close">&times;</button>
+  <h2 id="info-name"></h2>
+  <p id="info-group"></p>
+  <a id="info-video" href="index.html"></a>
+</div>
+<div id="loading">Loading the dollhouse&hellip;</div>
+<script src="dollhouse/dollhouse.js"></script>
+</body>
+</html>

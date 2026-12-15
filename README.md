@@ -7,9 +7,11 @@ the welcome video up front, and each room's video only when that room is clicked
 ## Contents
 
 ```
-index.html                 The page (title "Extra Dextra Castle Tour")
+index.html                 The page (title "Castle Tour")
 ExtraDextraMovie.swf        The tour movie, with the room-switch patch
 *.flv                      36 room videos (Welcome.flv plus 35 rooms)
+dollhouse.html             3D dollhouse model of the building (linked from index.html)
+dollhouse/                 Bundled three.js 0.170.0 + the dollhouse code, and three.js license
 ruffle/                    Ruffle 0.8.0 (self-hosted): ruffle.js, two .wasm builds, licenses
 .nojekyll                  Tells GitHub Pages to serve the files as-is
 .github/workflows/pages.yml  Optional GitHub Actions deploy (not needed for the steps below)
@@ -58,7 +60,7 @@ Stop the server with Ctrl+C.
 
 ## Credits and provenance
 
-- The tour is based on an original Flash movie and its 36 FLV videos.
+- The tour is based on an original Flash movie (Flash 9 / ActionScript 2) and its 36 FLV videos.
 - It was recovered from the Internet Archive's Wayback Machine capture of
   <https://web.archive.org/web/20191116205857/https://www.extradextrainc.com/castleTour/>.
 - Flash is played by [Ruffle](https://ruffle.rs) 0.8.0, an open-source Flash emulator
@@ -70,3 +72,14 @@ Stop the server with Ctrl+C.
   patched in one place (`mx.video.VideoPlayer.finishAutoResize`): once an autoplaying
   video has finished sizing itself, the player now marks itself as playing, so queued
   room changes run. Nothing else in the movie was changed.
+
+## 3D dollhouse
+
+`dollhouse.html` shows a static low-poly 3D model of the building, laid out from the
+floor-plan map in the SWF and furnished from the room videos. Drag to rotate, right-drag
+or two-finger drag to pan, scroll or pinch to zoom. Room labels, hiding the walls nearest
+the camera, and Reset view can be toggled in the top bar. Click a room to see its name and
+a link back to the tour. It is built with three.js 0.170.0 (MIT), bundled into
+`dollhouse/dollhouse.js`, so it also opens directly from disk (`file://`).
+The Maintenance room has no highlight on the original map, so it is placed in the one
+outlined room that no other room uses.

@@ -10,6 +10,8 @@
   body { display: flex; align-items: center; justify-content: center; }
   #tour { width: min(100vw, calc(100vh * 670 / 850)); height: min(100vh, calc(100vw * 850 / 670)); background: #fff; }
   #tour ruffle-player { display: block; width: 100%; height: 100%; }
+  #dollhouse-link { position: fixed; right: 10px; bottom: 8px; font: 13px Georgia, serif; color: #f6d98a; background: rgba(40,26,12,.8); border: 1px solid #a88a45; border-radius: 6px; padding: 4px 9px; text-decoration: none; }
+  #dollhouse-link:hover { background: rgba(110,80,35,.9); }
 </style>
 <script>
 window.RufflePlayer = window.RufflePlayer || {};
@@ -28,6 +30,7 @@ window.RufflePlayer.config = {
 </head>
 <body>
 <div id="tour"></div>
+<a id="dollhouse-link" href="dollhouse.html">3D Dollhouse &#9654;</a>
 <script>
 window.addEventListener("load", function () {
   var ruffle = window.RufflePlayer.newest();
